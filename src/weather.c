@@ -11,7 +11,7 @@
 Weather_t *init_weather()
 {
     Weather_t *weather = (Weather_t *)malloc(sizeof(Weather_t));
-    if (!weather) return NULL;
+    if (weather == NULL) return NULL;
 
     weather->current_weather = SUN;
     weather->expected_weather = RAIN;
