@@ -13,7 +13,6 @@ int main(void)
     SetRandomSeed((unsigned int)time(NULL));
     Game_t game = {2560,     1440,           GetRandomValue(10, 9999999),
                    "Change", SCENE_GAMEPLAY, NULL};
-
     game_init(&game);
     game_loop(&game);
     game_destroy(&game);

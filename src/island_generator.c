@@ -1,5 +1,6 @@
 #include "island_generator.h"
 
+#include <stdio.h>
 #include <stdlib.h> /* malloc(), NULL, free() */
 
 #include "shared.h"
@@ -24,12 +25,19 @@ Island_t *island_create(uint seed, uint width, uint height, uint tile_size)
     island->tiles = (Tile_t *)malloc(sizeof(Tile_t) * island->number_tiles);
     if (!island->tiles) return NULL;
 
+    island->walkable = (int *)malloc(sizeof(int) * island->number_tiles);
+    if (island->walkable == NULL) return NULL;
+
     /* set seed */
     island->seed = seed;
     SetRandomSeed(seed);
 
     /* generate island */
     island_generate(island);
+
+    /* create grid for generated island */
+    island->finder = astar_init(island->number_tiles, island->height,
+                                island->width, 0, 1, 0, 0, MANHATTAN, 1);
 
     return island;
 }
@@ -50,10 +58,10 @@ static void island_generate(Island_t *island)
     uint grass_tiles[MAX_GRASS_TILES];
 
     /* set the first grass tile in the center */
-    Vector2 center = {island->width / 2, island->height / 2};
-    get_tile(island, (Vector2){center.x, center.y})->color = TILE_COLOR_GREEN;
+    Vec2_t center = {island->width / 2, island->height / 2};
+    get_tile(island, (Vec2_t){center.x, center.y})->color = TILE_COLOR_GREEN;
     grass_tiles[grass_tiles_counter] =
-        get_tile_id(island->width, (Vector2){center.x, center.y});
+        get_tile_id(island->width, (Vec2_t){center.x, center.y});
     grass_tiles_counter++;
 
     /* create the island itself */
@@ -68,7 +76,7 @@ static void island_generate(Island_t *island)
 
         uint direction = GetRandomValue(0, 3);
 
-        Vector2 new_position = {x, y};
+        Vec2_t new_position = {x, y};
 
         switch (direction) {
             case 0:  // up
@@ -109,7 +117,7 @@ static void island_generate(Island_t *island)
     uint tile_ids[8] = {0};
     for (uint y = 0; y < island->height; y++) {
         for (uint x = 0; x < island->width; x++) {
-            Vector2 pos = (Vector2){x, y};
+            Vec2_t pos = (Vec2_t){x, y};
             if (is_walkable(island, pos)) {
                 get_surroundings(island, pos, tile_ids);
                 for (int i = 0; i < 8; i++) {
@@ -151,6 +159,10 @@ static void island_generate(Island_t *island)
             }
         }
     }
+
+    for (uint i = 0; i < island->number_tiles; i++) {
+        island->walkable[i] = island->tiles[i].is_walkable;
+    }
 }
 
 /*
@@ -181,7 +193,7 @@ void island_render(Island_t *island)
         Color content_color;
         switch (tile->content) {
             case TILE_EMPTY:
-                content_color = (Color){122, 230, 36, 255};
+                content_color = (Color){0, 0, 0, 0};
                 break;
             case TILE_STONE:
                 content_color = (Color){40, 40, 40, 255};
@@ -198,12 +210,19 @@ void island_render(Island_t *island)
     }
 }
 
-void island_destroy(Island_t *island) { free(island); }
+void island_destroy(Island_t *island)
+{
+    free(island->tiles);
+    free(island->walkable);
+    astar_free(island->finder);
+
+    free(island);
+}
 
 /* tiles */
-Tile_t *get_tile(Island_t *island, Vector2 position)
+Tile_t *get_tile(Island_t *island, Vec2_t position)
 {
-    return &island->tiles[(int)position.y * island->width + (int)position.x];
+    return &island->tiles[position.y * island->width + position.x];
 }
 
 /* get island tile with id */
@@ -212,12 +231,12 @@ Tile_t *get_tile_with_id(Island_t *island, uint id)
     return &island->tiles[id];
 }
 
-unsigned int get_tile_id(uint island_width, Vector2 position)
+unsigned int get_tile_id(uint island_width, Vec2_t position)
 {
     return position.y * island_width + position.x;
 }
 
-int is_walkable(Island_t *island, Vector2 position)
+int is_walkable(Island_t *island, Vec2_t position)
 {
     if (get_tile(island, position)->is_walkable) {
         return 1;
@@ -225,7 +244,7 @@ int is_walkable(Island_t *island, Vector2 position)
     return 0;
 }
 
-int is_on_map(Island_t *island, Vector2 position)
+int is_on_map(Island_t *island, Vec2_t position)
 {
     if (position.x < 0 || position.x > island->width || position.y < 0 ||
         position.y > island->height) {
@@ -234,13 +253,13 @@ int is_on_map(Island_t *island, Vector2 position)
     return 1;
 }
 
-void get_surroundings(Island_t *island, Vector2 position, uint tile_ids[8])
+void get_surroundings(Island_t *island, Vec2_t position, uint tile_ids[8])
 {
     int i = 0;
     for (int y = -1; y < 2; y++) {
         for (int x = -1; x < 2; x++) {
-            Vector2 pos = (Vector2){position.x + x, position.y + y};
-            if (is_on_map(island, (Vector2){pos.x, pos.y})) {
+            Vec2_t pos = (Vec2_t){position.x + x, position.y + y};
+            if (is_on_map(island, (Vec2_t){pos.x, pos.y})) {
                 tile_ids[i] = get_tile_id(island->width, pos);
                 i++;
             }

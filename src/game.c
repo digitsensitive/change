@@ -5,7 +5,7 @@
 
 #define ZOOM_FACTOR 4
 
-const unsigned int TILE_SIZE = 16;
+const unsigned int TILE_SIZE = 32;
 const char *GAME_TITLE = "Change";
 const unsigned int GAME_FPS = 60;
 
@@ -60,6 +60,7 @@ void game_update(Game_t *game)
             break;
         case SCENE_GAMEPLAY:
             /* gameplay scene */
+            player_update(game->player);
             player_input(game->player, game->island, game->mouse_pos);
             weather_update(game->weather);
             break;
