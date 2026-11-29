@@ -49,7 +49,7 @@ static void island_generate(Island_t *island)
         island->tiles[i].color = TILE_COLOR_BLUE;
         island->tiles[i].position.x = i % island->width;
         island->tiles[i].position.y = i / island->width;
-        island->tiles[i].is_walkable = 0;
+        island->tiles[i].is_walkable = FALSE;
         island->tiles[i].content = TILE_EMPTY;
     }
 
@@ -106,7 +106,7 @@ static void island_generate(Island_t *island)
         if (new_tile->color == TILE_COLOR_GREEN) continue;
 
         new_tile->color = TILE_COLOR_GREEN;
-        new_tile->is_walkable = 1;
+        new_tile->is_walkable = TRUE;
         grass_tiles[grass_tiles_counter] =
             get_tile_id(island->width, new_position);
 
@@ -146,7 +146,7 @@ static void island_generate(Island_t *island)
             uint random_tile = GetRandomValue(1, TILE_COUNT - 1);
             if (contents[random_tile - 1] > 0) {
                 tile->content = (ContentType)random_tile;
-                tile->is_walkable = 0;
+                tile->is_walkable = FALSE;
                 contents[random_tile - 1]--;
             }
         }
@@ -236,12 +236,12 @@ unsigned int get_tile_id(uint island_width, Vec2_t position)
     return position.y * island_width + position.x;
 }
 
-int is_walkable(Island_t *island, Vec2_t position)
+bool_t is_walkable(Island_t *island, Vec2_t position)
 {
     if (get_tile(island, position)->is_walkable) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 int is_on_map(Island_t *island, Vec2_t position)

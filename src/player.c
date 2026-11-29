@@ -22,7 +22,7 @@ Player_t *player_create(Island_t *island, unsigned int size)
     if (!player->current_path) return NULL;
 
     player->current_path->path = NULL;
-    player->is_moving = 0;
+    player->is_moving = FALSE;
     player->current_path->length = 0;
     player->current_timer = PLAYER_MOVE_TIME_MSEC;
 
@@ -43,7 +43,7 @@ void player_update(Player_t *player)
             player->current_timer = PLAYER_MOVE_TIME_MSEC;
 
             if (path->length == 0) {
-                player->is_moving = 0;
+                player->is_moving = FALSE;
                 path->length = 0;
             }
         }
@@ -74,7 +74,7 @@ void player_input(Player_t *player, Island_t *island, Vector2 mouse_pos)
                 player->current_path->path = new_path;
                 player->current_path->length = path_length;
                 player->current_timer = PLAYER_MOVE_TIME_MSEC;
-                player->is_moving = 1;
+                player->is_moving = TRUE;
             } else {
                 free(new_path);
             }

@@ -15,7 +15,7 @@
 typedef enum { SCENE_MENU, SCENE_GAMEPLAY, SCENE_GAME_OVER } SceneType;
 
 typedef struct Debug {
-    int is_enabled;
+    bool_t is_enabled;
     int running_time;
 } Debug_t;
 

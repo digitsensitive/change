@@ -14,7 +14,7 @@ typedef struct PlayerPath {
 typedef struct Player {
     Vec2_t position;
     PlayerPath_t *current_path;
-    int is_moving;
+    bool_t is_moving;
     int current_timer;
     unsigned int size;
 } Player_t;

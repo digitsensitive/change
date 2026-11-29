@@ -5,6 +5,8 @@
 
 typedef unsigned int uint;
 
+typedef enum { FALSE = 0, TRUE = 1 } bool_t;
+
 typedef struct Vec2 {
     unsigned int x;
     unsigned int y;

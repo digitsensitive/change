@@ -6,9 +6,9 @@
 #include <sys/param.h> /* MIN(), MAX() */
 
 /* --- forward declarations --- */
-static void astar_node_reset(AStarNode_t *node, const int walkable);
+static void astar_node_reset(AStarNode_t *node, const bool_t walkable);
 static int *astar_grid_surrounding_nodes(AStarGrid_t *grid, Vec2_t position,
-                                         int is_diagonal_allowed,
+                                         bool_t is_diagonal_allowed,
                                          size_t *count);
 static void astar_grid_reset(AStarGrid_t *grid, const int *walkable);
 static void calculate_f(AStarNode_t *node);
@@ -23,9 +23,9 @@ static void astar_node_list_free(AStarNodeList_t *list);
 
 /* --- non-static functions --- */
 AStarFinder_t *astar_init(int size, int height, int width,
-                          int include_start_node, int include_end_node,
-                          int diagonal_allowed,
-                          int allow_path_as_close_as_possible,
+                          bool_t include_start_node, bool_t include_end_node,
+                          bool_t diagonal_allowed,
+                          bool_t allow_path_as_close_as_possible,
                           HeuristicFunction heuristic, int weight)
 {
     AStarFinder_t *finder = (AStarFinder_t *)malloc(sizeof(AStarFinder_t));
@@ -109,7 +109,7 @@ Vec2_t *astar_find_path(AStarFinder_t *finder, const int *walkable,
     }
 
     /* Push start node on open list */
-    start_node->is_on_open_list = 1;
+    start_node->is_on_open_list = TRUE;
     astar_node_list_push(finder->open_list, start_node);
 
     /* Loop over grid, if not walkable set FGH to zero
@@ -121,7 +121,7 @@ Vec2_t *astar_find_path(AStarFinder_t *finder, const int *walkable,
         if (!node->is_walkable) {
             /* not walkable, set FGH to zero */
             set_fgh_to_zero(node);
-            node->is_on_closed_list = 1;
+            node->is_on_closed_list = TRUE;
             astar_node_list_push(finder->closed_list, node);
         } else {
             /* walkable */
@@ -138,9 +138,9 @@ Vec2_t *astar_find_path(AStarFinder_t *finder, const int *walkable,
             astar_node_list_find_min_f(finder->open_list);
 
         /* move current node from open to closed list */
-        current_node->is_on_open_list = 0;
+        current_node->is_on_open_list = FALSE;
         astar_node_list_remove(finder->open_list, current_node);
-        current_node->is_on_closed_list = 1;
+        current_node->is_on_closed_list = TRUE;
         astar_node_list_push(finder->closed_list, current_node);
 
         /* end reached */
@@ -201,9 +201,9 @@ void astar_node_init(AStarNode_t *node, Vec2_t position)
     node->f = 0;
     node->g = 0;
     node->h = 0;
-    node->is_on_closed_list = 0;
-    node->is_on_open_list = 0;
-    node->is_walkable = 0;
+    node->is_on_closed_list = FALSE;
+    node->is_on_open_list = FALSE;
+    node->is_walkable = FALSE;
     node->parent_node = NULL;
 }
 
@@ -235,7 +235,7 @@ static void astar_grid_reset(AStarGrid_t *grid, const int *walkable)
 }
 
 static int *astar_grid_surrounding_nodes(AStarGrid_t *grid, Vec2_t position,
-                                         int is_diagonal_allowed, size_t *count)
+                                         bool_t is_diagonal_allowed, size_t *count)
 {
     const int x_min = position.x - 1;
     const int x_max = position.x + 1;
@@ -271,12 +271,12 @@ static int *astar_grid_surrounding_nodes(AStarGrid_t *grid, Vec2_t position,
     return nodes;
 }
 
-static void astar_node_reset(AStarNode_t *node, const int walkable)
+static void astar_node_reset(AStarNode_t *node, const bool_t walkable)
 {
     node->parent_node = NULL;
     set_fgh_to_zero(node);
-    node->is_on_closed_list = 0;
-    node->is_on_open_list = 0;
+    node->is_on_closed_list = FALSE;
+    node->is_on_open_list = FALSE;
     node->is_walkable = walkable;
 }
 
@@ -403,8 +403,8 @@ int astar_calculate_heuristic(HeuristicFunction heuristic_function, Vec2_t pos0,
     }
 }
 
-Vec2_t *backtrace(AStarNode_t *end_node, int include_start_node,
-                  int include_end_node, size_t *path_length)
+Vec2_t *backtrace(AStarNode_t *end_node, bool_t include_start_node,
+                  bool_t include_end_node, size_t *path_length)
 {
     Vec2_t temp[255] = {0};
     size_t count = 0;

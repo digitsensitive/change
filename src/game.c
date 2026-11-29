@@ -25,7 +25,7 @@ void game_init(Game_t *game)
     game->weather = init_weather();
 
     /* debug */
-    game->debug.is_enabled = 1;
+    game->debug.is_enabled = TRUE;
     game->debug.running_time = 0;
 
     /* mouse */

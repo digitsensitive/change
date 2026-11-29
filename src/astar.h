@@ -14,9 +14,9 @@ typedef struct AStarNode {
     int f;                           /* 4 bytes */
     int g;                           /* 4 bytes */
     int h;                           /* 4 bytes */
-    int is_on_closed_list;           /* 4 bytes */
-    int is_on_open_list;             /* 4 bytes */
-    int is_walkable;                 /* 4 bytes */
+    bool_t is_on_closed_list;
+    bool_t is_on_open_list;
+    bool_t is_walkable;
 } AStarNode_t;
 
 typedef struct AStarNodeList {
@@ -37,18 +37,18 @@ typedef struct AStarFinder {
     AStarNodeList_t *closed_list;        /* 8 bytes */
     AStarNodeList_t *open_list;          /* 8 bytes */
     HeuristicFunction heuristic;         /* 4 bytes */
-    int include_start_node;              /* 4 bytes */
-    int include_end_node;                /* 4 bytes */
-    int diagonal_allowed;                /* 4 bytes */
-    int allow_path_as_close_as_possible; /* 4 bytes */
-    float weight;                        /* 4 bytes */
+    bool_t include_start_node;
+    bool_t include_end_node;
+    bool_t diagonal_allowed;
+    bool_t allow_path_as_close_as_possible;
+    float weight;
 } AStarFinder_t;
 
 /* --- astar --- */
 AStarFinder_t *astar_init(int size, int height, int width,
-                          int include_start_node, int include_end_node,
-                          int diagonal_allowed,
-                          int allow_path_as_close_as_possible,
+                          bool_t include_start_node, bool_t include_end_node,
+                          bool_t diagonal_allowed,
+                          bool_t allow_path_as_close_as_possible,
                           HeuristicFunction heuristic, int weight);
 
 Vec2_t *astar_find_path(AStarFinder_t *finder,
@@ -73,7 +73,7 @@ void set_fgh_to_zero(AStarNode_t *node);
 /* --- utilites --- */
 int astar_calculate_heuristic(HeuristicFunction heuristic_function, Vec2_t pos0,
                               Vec2_t pos1, int weight);
-Vec2_t *backtrace(AStarNode_t *end_node, int include_start_node,
-                  int include_end_node, size_t *path_length);
+Vec2_t *backtrace(AStarNode_t *end_node, bool_t include_start_node,
+                  bool_t include_end_node, size_t *path_length);
 
 #endif /* ASTAR */

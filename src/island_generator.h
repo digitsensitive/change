@@ -11,7 +11,7 @@ typedef enum { TILE_EMPTY, TILE_STONE, TILE_TREE, TILE_COUNT } ContentType;
 typedef struct Tile {
     Vec2_t position;
     TileColor color;
-    int is_walkable;
+    bool_t is_walkable;
     ContentType content;
 } Tile_t;
 
@@ -35,7 +35,7 @@ void island_destroy(Island_t *island);
 Tile_t *get_tile(Island_t *island, Vec2_t position);
 Tile_t *get_tile_with_id(Island_t *island, uint id);
 unsigned int get_tile_id(uint island_width, Vec2_t position);
-int is_walkable(Island_t *island, Vec2_t position);
+bool_t is_walkable(Island_t *island, Vec2_t position);
 int is_on_map(Island_t *island, Vec2_t position);
 void get_surroundings(Island_t *island, Vec2_t position, uint tile_ids[8]);
 
