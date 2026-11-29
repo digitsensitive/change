@@ -8,10 +8,6 @@
 #include "textures.h"
 #include "weather.h"
 
-/* const variables */
-#define MAX_TITLE_LENGTH 256
-
-/* variables */
 typedef enum { SCENE_MENU, SCENE_GAMEPLAY, SCENE_GAME_OVER } SceneType;
 
 typedef struct Debug {
@@ -23,7 +19,7 @@ typedef struct Game {
     unsigned int width;
     unsigned int height;
     unsigned int seed;
-    char title[MAX_TITLE_LENGTH];
+    char *title;
     SceneType scene;
     TextureMgr_t *tm;
     Island_t *island;
@@ -33,8 +29,7 @@ typedef struct Game {
     Debug_t debug;
 } Game_t;
 
-/* functions */
-void game_init(Game_t *game);
+Game_t *game_init(uint width, uint height, uint seed);
 void game_loop(Game_t *game);
 void game_update(Game_t *game);
 void game_render(Game_t *game);

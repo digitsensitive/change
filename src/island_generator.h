@@ -34,9 +34,9 @@ void island_destroy(Island_t *island);
 /* tiles */
 Tile_t *get_tile(Island_t *island, Vec2_t position);
 Tile_t *get_tile_with_id(Island_t *island, uint id);
-unsigned int get_tile_id(uint island_width, Vec2_t position);
+uint get_tile_id(uint island_width, Vec2_t position);
 bool_t is_walkable(Island_t *island, Vec2_t position);
-int is_on_map(Island_t *island, Vec2_t position);
+uint is_on_map(Island_t *island, Vec2_t position);
 void get_surroundings(Island_t *island, Vec2_t position, uint tile_ids[8]);
 
 #endif /* ISLAND_GENERATOR_H */

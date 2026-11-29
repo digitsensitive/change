@@ -11,11 +11,9 @@
 int main(void)
 {
     SetRandomSeed((unsigned int)time(NULL));
-    Game_t game = {2560,     1440,           GetRandomValue(10, 9999999),
-                   "Change", SCENE_GAMEPLAY, NULL};
-    game_init(&game);
-    game_loop(&game);
-    game_destroy(&game);
+    Game_t *game = game_init(2560, 1440, GetRandomValue(10, 9999999));
+    game_loop(game);
+    game_destroy(game);
 
     return 0;
 }

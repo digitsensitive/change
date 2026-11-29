@@ -34,7 +34,7 @@ void tm_add(TextureMgr_t *tm, const char *name)
 Texture2D get_texture(TextureMgr_t *tm, const char *name)
 {
     for (int i = 0; i < tm->textures_count; i++) {
-        if (strcmp(name, tm->textures[i].name) == NULL) {
+        if (strcmp(name, tm->textures[i].name) == 0) {
             return tm->textures[i].texture;
         }
     }

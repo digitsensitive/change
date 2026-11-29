@@ -71,8 +71,8 @@ static void island_generate(Island_t *island)
 
         Tile_t *tile = &island->tiles[random_tile_id];
 
-        int x = tile->position.x;
-        int y = tile->position.y;
+        uint x = tile->position.x;
+        uint y = tile->position.y;
 
         uint direction = GetRandomValue(0, 3);
 
@@ -201,6 +201,8 @@ void island_render(Island_t *island)
             case TILE_TREE:
                 content_color = (Color){255, 0, 0, 255};
                 break;
+            default:
+            	break;
         }
 
         DrawRectangle(tile->position.x * island->tile_size + 5,
@@ -231,7 +233,7 @@ Tile_t *get_tile_with_id(Island_t *island, uint id)
     return &island->tiles[id];
 }
 
-unsigned int get_tile_id(uint island_width, Vec2_t position)
+uint get_tile_id(uint island_width, Vec2_t position)
 {
     return position.y * island_width + position.x;
 }
@@ -244,7 +246,7 @@ bool_t is_walkable(Island_t *island, Vec2_t position)
     return FALSE;
 }
 
-int is_on_map(Island_t *island, Vec2_t position)
+uint is_on_map(Island_t *island, Vec2_t position)
 {
     if (position.x < 0 || position.x > island->width || position.y < 0 ||
         position.y > island->height) {

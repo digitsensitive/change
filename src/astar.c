@@ -237,15 +237,15 @@ static void astar_grid_reset(AStarGrid_t *grid, const int *walkable)
 static int *astar_grid_surrounding_nodes(AStarGrid_t *grid, Vec2_t position,
                                          bool_t is_diagonal_allowed, size_t *count)
 {
-    const int x_min = position.x - 1;
-    const int x_max = position.x + 1;
-    const int y_min = position.y - 1;
-    const int y_max = position.y + 1;
+    const uint x_min = position.x - 1;
+    const uint x_max = position.x + 1;
+    const uint y_min = position.y - 1;
+    const uint y_max = position.y + 1;
 
     int temp[8] = {0};
     int node_count = 0;
-    for (int y = y_min; y <= y_max; y++) {
-        for (int x = x_min; x <= x_max; x++) {
+    for (uint y = y_min; y <= y_max; y++) {
+        for (uint x = x_min; x <= x_max; x++) {
             if (x < 0 || x >= grid->width || y < 0 || y >= grid->height) {
                 continue;
             }

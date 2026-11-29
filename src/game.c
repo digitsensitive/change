@@ -1,3 +1,5 @@
+#include <stdlib.h>
+
 #include "game.h"
 
 #include "island_generator.h"
@@ -9,10 +11,24 @@ const unsigned int TILE_SIZE = 32;
 const char *GAME_TITLE = "Change";
 const unsigned int GAME_FPS = 60;
 
-void game_init(Game_t *game)
+Game_t *game_init(uint width, uint height, uint seed)
 {
-    InitWindow(game->width, game->height, game->title);
+	Game_t *game = (Game_t*)malloc(sizeof(Game_t));
+	game->width = width;
+	game->height = height;
+	game->seed = seed;
+
+	/* create title */
+	game->title = (char*)malloc(7);
+	game->title = "Change";
+	game->scene = SCENE_GAMEPLAY;
+
+    InitWindow(width, height, game->title);
     SetTargetFPS(GAME_FPS);
+
+    /* texture manger */
+    game->tm = tm_init();
+    tm_add(game->tm, "assets/sun.qoi");
 
     /* create island */
     game->island =
@@ -24,16 +40,14 @@ void game_init(Game_t *game)
     /* set weather */
     game->weather = init_weather();
 
+    /* mouse */
+    game->mouse_pos = GetMousePosition();
+
     /* debug */
     game->debug.is_enabled = TRUE;
     game->debug.running_time = 0;
 
-    /* mouse */
-    game->mouse_pos = GetMousePosition();
-
-    /* texture manger */
-    game->tm = tm_init();
-    tm_add(game->tm, "assets/sun.qoi");
+	return game;
 }
 
 void game_loop(Game_t *game)
@@ -106,9 +120,11 @@ void game_render(Game_t *game)
 
 void game_destroy(Game_t *game)
 {
+	free(game->title);
+    tm_destroy(game->tm);
     island_destroy(game->island);
     player_destroy(game->player);
     weather_destroy(game->weather);
-    tm_destroy(game->tm);
+    free(game);
     CloseWindow();
 }
