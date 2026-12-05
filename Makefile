@@ -1,28 +1,25 @@
-CC = gcc
-CFLAGS = -Wall -Wextra -I./include
-LDFLAGS = -lEGL -lGLESv2 -lgbm -ldrm -lrt -lm -lpthread -ldl -levdev
-RAYLIB = ./lib/libraylib.a
+CC 			:= gcc
+CFLAGS 		:= -Wall -Wextra -Iinclude -Ivendor/raylib/include
 
-SRC_DIR := src
-INC_DIR := include
-BUILD_DIR := build
-TITLE = change
+RAYLIB_INC 	:= vendor/raylib/include
+RAYLIB_LIB 	:= vendor/raylib/lib/libraylib.a
+LDFLAGS 	:= -lEGL -lGLESv2 -lgbm -ldrm -lrt -lm -lpthread -ldl -levdev
 
-# Find all source and header files
-SRCS := $(wildcard $(SRC_DIR)/*.c)
+SRC_DIR 	:= src
+INC_DIR 	:= include
+BUILD_DIR 	:= build
+TITLE 		:= change
+TARGET 		:= $(BUILD_DIR)/${TITLE}
 
-# Object files go into build/
-OBJS := $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.o,$(SRCS))
-
-# Executable name
-TARGET := $(BUILD_DIR)/${TITLE}
+SRCS 		:= $(wildcard $(SRC_DIR)/*.c)
+OBJS 		:= $(patsubst $(SRC_DIR)/%.c, $(BUILD_DIR)/%.o, $(SRCS))
 
 all: $(TARGET)
 
 # Link executable
-$(TARGET): $(OBJS) $(RAYLIB)
+$(TARGET): $(OBJS) $(RAYLIB_LIB)
 	@mkdir -p $(BUILD_DIR)
-	$(CC) $(OBJS) $(RAYLIB) -o $@ $(LDFLAGS)
+	$(CC) $(OBJS) $(RAYLIB_LIB) -o $@ $(LDFLAGS)
 
 # Compile .c -> .o
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
@@ -33,7 +30,7 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
 format:
 	@echo "Formatting source and header files ..."
 	@find $(SRC_DIR) -type f -name "*.c" -exec clang-format -i {} \;
-	@find $(SRC_DIR) -type f -name "*.h" -exec clang-format -i {} \;
+	@find $(INC_DIR) -type f -name "*.h" -exec clang-format -i {} \;
 	@echo "Formatting complete!"
 
 # Create tmux session
@@ -45,7 +42,7 @@ tmux:
 		tmux split-window -v -t "$(TITLE):editor.2"; \
 		tmux split-window -h -t "$(TITLE):editor.3"; \
 		\
-		tmux send-keys -t "$(TITLE):editor.0" "nano ./src/*.h" C-m; \
+		tmux send-keys -t "$(TITLE):editor.0" "nano ./include/*.h" C-m; \
 		tmux send-keys -t "$(TITLE):editor.1" "nano ./src/*.c CHANGELOG.md" C-m; \
 		tmux send-keys -t "$(TITLE):editor.2" "grep "RLAPI" raylib.md | fzf" C-m; \
 		tmux send-keys -t "$(TITLE):editor.3" "clear" C-m; \
