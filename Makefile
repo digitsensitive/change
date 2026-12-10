@@ -1,4 +1,4 @@
-CC 			:= gcc
+CC 		:= gcc
 CFLAGS 		:= -Wall -Wextra -Iinclude -Ivendor/raylib/include
 
 RAYLIB_INC 	:= vendor/raylib/include
@@ -7,7 +7,7 @@ LDFLAGS 	:= -lEGL -lGLESv2 -lgbm -ldrm -lrt -lm -lpthread -ldl -levdev
 
 SRC_DIR 	:= src
 INC_DIR 	:= include
-BUILD_DIR 	:= build
+BUILD_DIR	:= build
 TITLE 		:= change
 TARGET 		:= $(BUILD_DIR)/${TITLE}
 
@@ -35,24 +35,11 @@ format:
 
 # Create tmux session
 tmux:
-	@if ! tmux has-session -t $(TITLE) 2>/dev/null; then \
-		tmux new-session -d -s $(TITLE) -n "editor"; \
-		tmux split-window -h -t "$(TITLE):editor.0"; \
-		tmux split-window -v -t "$(TITLE):editor.0"; \
-		tmux split-window -v -t "$(TITLE):editor.2"; \
-		tmux split-window -h -t "$(TITLE):editor.3"; \
-		\
-		tmux send-keys -t "$(TITLE):editor.0" "nano ./include/*.h" C-m; \
-		tmux send-keys -t "$(TITLE):editor.1" "nano ./src/*.c CHANGELOG.md" C-m; \
-		tmux send-keys -t "$(TITLE):editor.2" "grep "RLAPI" raylib.md | fzf" C-m; \
-		tmux send-keys -t "$(TITLE):editor.3" "clear" C-m; \
-		tmux clock-mode -t "$(TITLE):editor.4"; \
-		\
-		tmux resize-pane -t "$(TITLE):editor.0" -L 23; \
-		\
-		tmux select-pane -t "$(TITLE):editor.0"; \
-	fi
-	tmux attach-session -t $(TITLE)
+	@if ! tmux has-session -t "$(TITLE)" 2>/dev/null; then \
+		tmux new-session -d -s "$(TITLE)" -n "editor"; \
+		tmux send-keys -t "$(TITLE)":editor.0 "nvim ." C-m; \
+	fi; \
+	tmux attach-session -t "$(TITLE)"
 
 # Kill tmux session
 tmux-kill:

@@ -235,7 +235,8 @@ static void astar_grid_reset(AStarGrid_t *grid, const int *walkable)
 }
 
 static int *astar_grid_surrounding_nodes(AStarGrid_t *grid, Vec2_t position,
-                                         bool_t is_diagonal_allowed, size_t *count)
+                                         bool_t is_diagonal_allowed,
+                                         size_t *count)
 {
     const uint x_min = position.x - 1;
     const uint x_max = position.x + 1;

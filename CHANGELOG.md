@@ -18,7 +18,9 @@
 - [x] Make the random spawn function for tile contents more flexible, so that
   it works for different content types (f.e. STONES, TREES ...). It should be
   easy to add any future contents *2026/11/06*
-- [x] Add AStarNode_t struct *2026/11/07*
+- [x] Add A-Star Pathfinder *2026/11/07*
+- [ ] Add basic 2d camera
+- [ ] Add basic shader
 - [ ] In the `tm_add` function strip out the full path, only need name
 - [ ] Add a `tm_draw` function that calls the `get_texture`
 

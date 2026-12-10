@@ -202,7 +202,7 @@ void island_render(Island_t *island)
                 content_color = (Color){255, 0, 0, 255};
                 break;
             default:
-            	break;
+                break;
         }
 
         DrawRectangle(tile->position.x * island->tile_size + 5,

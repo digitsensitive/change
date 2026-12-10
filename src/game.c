@@ -1,6 +1,6 @@
-#include <stdlib.h>
-
 #include "game.h"
+
+#include <stdlib.h>
 
 #include "island_generator.h"
 #include "player.h"
@@ -13,15 +13,15 @@ const unsigned int GAME_FPS = 60;
 
 Game_t *game_init(uint width, uint height, uint seed)
 {
-	Game_t *game = (Game_t*)malloc(sizeof(Game_t));
-	game->width = width;
-	game->height = height;
-	game->seed = seed;
+    Game_t *game = (Game_t *)malloc(sizeof(Game_t));
+    game->width = width;
+    game->height = height;
+    game->seed = seed;
 
-	/* create title */
-	game->title = (char*)malloc(7);
-	game->title = "Change";
-	game->scene = SCENE_GAMEPLAY;
+    /* create title */
+    game->title = (char *)malloc(7);
+    game->title = "Change";
+    game->scene = SCENE_GAMEPLAY;
 
     InitWindow(width, height, game->title);
     SetTargetFPS(GAME_FPS);
@@ -47,7 +47,7 @@ Game_t *game_init(uint width, uint height, uint seed)
     game->debug.is_enabled = TRUE;
     game->debug.running_time = 0;
 
-	return game;
+    return game;
 }
 
 void game_loop(Game_t *game)
@@ -77,6 +77,7 @@ void game_update(Game_t *game)
             player_update(game->player);
             player_input(game->player, game->island, game->mouse_pos);
             weather_update(game->weather);
+
             break;
         case SCENE_GAME_OVER:
             /* menu scene */
@@ -93,8 +94,10 @@ void game_render(Game_t *game)
             break;
         case SCENE_GAMEPLAY:
             /* gameplay scene */
+
             island_render(game->island);
             player_render(game->player);
+
             weather_render(game->weather);
             DrawText(TextFormat("Seed: %i", game->island->seed), 200, 80, 20,
                      WHITE);
@@ -120,7 +123,7 @@ void game_render(Game_t *game)
 
 void game_destroy(Game_t *game)
 {
-	free(game->title);
+    free(game->title);
     tm_destroy(game->tm);
     island_destroy(game->island);
     player_destroy(game->player);

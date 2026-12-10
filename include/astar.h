@@ -33,10 +33,10 @@ typedef struct AStarGrid {
 } AStarGrid_t;
 
 typedef struct AStarFinder {
-    AStarGrid_t *grid;                   /* 8 bytes */
-    AStarNodeList_t *closed_list;        /* 8 bytes */
-    AStarNodeList_t *open_list;          /* 8 bytes */
-    HeuristicFunction heuristic;         /* 4 bytes */
+    AStarGrid_t *grid;            /* 8 bytes */
+    AStarNodeList_t *closed_list; /* 8 bytes */
+    AStarNodeList_t *open_list;   /* 8 bytes */
+    HeuristicFunction heuristic;  /* 4 bytes */
     bool_t include_start_node;
     bool_t include_end_node;
     bool_t diagonal_allowed;

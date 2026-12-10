@@ -3,6 +3,7 @@
 
 /* includes */
 #include "../include/raylib.h"
+#include "camera.h"
 #include "island_generator.h"
 #include "player.h"
 #include "textures.h"
