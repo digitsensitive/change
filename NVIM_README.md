@@ -18,6 +18,11 @@ In Neovim's command-line mode (:), ! is the external shell escape operator
 instead of treating it as build-in Neovim command. For example to launch
 an executable you type `:!./build/change` or to use make `:!make format`
 
+## Man pages
+You can type ":Man" to open the man pages directly.
+Even better you can in NORMAL mode move the cursor to a function and then
+type "K" to go directly to that man page!
+
 ## Neovim Tree
 
 Type ":NvimTreeToggle" to open the navigation window.
