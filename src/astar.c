@@ -21,7 +21,7 @@ static int astar_node_list_remove(AStarNodeList_t *list, AStarNode_t *node);
 static AStarNode_t *astar_node_list_find_min_f(AStarNodeList_t *list);
 static void astar_node_list_free(AStarNodeList_t *list);
 
-/* --- non-static functions --- */
+/* init the a star finder */
 AStarFinder_t *astar_init(int size, int height, int width,
                           bool_t include_start_node, bool_t include_end_node,
                           bool_t diagonal_allowed,
@@ -367,7 +367,6 @@ static void astar_node_list_free(AStarNodeList_t *list)
     list->capacity = 0;
 }
 
-/* ================ UTILITIES ================ */
 int astar_calculate_heuristic(HeuristicFunction heuristic_function, Vec2_t pos0,
                               Vec2_t pos1, int weight)
 {

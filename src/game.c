@@ -28,7 +28,7 @@ Game_t *game_init(uint width, uint height, uint seed)
 
     /* texture manger */
     game->tm = tm_init();
-    tm_add(game->tm, "assets/sun.qoi");
+    tm_add(game->tm, "sun.qoi");
 
     /* create island */
     game->island =
@@ -107,7 +107,7 @@ void game_render(Game_t *game)
                                     game->debug.running_time / 60),
                          200, 140, 20, WHITE);
             }
-            DrawTexture(get_texture(game->tm, "assets/sun.qoi"), 20, 20, WHITE);
+            draw_texture(game->tm, "assets/sun.qoi", 20, 20, WHITE);
             break;
         case SCENE_GAME_OVER:
             /* menu scene */

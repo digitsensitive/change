@@ -33,18 +33,6 @@ format:
 	@find $(INC_DIR) -type f -name "*.h" -exec clang-format -i {} \;
 	@echo "Formatting complete!"
 
-# Create tmux session
-tmux:
-	@if ! tmux has-session -t "$(TITLE)" 2>/dev/null; then \
-		tmux new-session -d -s "$(TITLE)" -n "editor"; \
-		tmux send-keys -t "$(TITLE)":editor.0 "nvim ." C-m; \
-	fi; \
-	tmux attach-session -t "$(TITLE)"
-
-# Kill tmux session
-tmux-kill:
-	tmux kill-session -t $(TITLE)
-
 # Cleanup
 clean:
 	rm -rf $(BUILD_DIR)
