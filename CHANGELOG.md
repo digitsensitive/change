@@ -19,6 +19,8 @@
   it works for different content types (f.e. STONES, TREES ...). It should be
   easy to add any future contents *2026/11/06*
 - [x] Add A-Star Pathfinder *2026/11/07*
+- [x] Introduce `get_texture()` in texture manager
+- [x] Pass `assets path` as argument in `tm_init()`
 - [ ] Add basic 2d camera
 - [ ] Add basic shader
 - [ ] In the `tm_add` function strip out the full path, only need name

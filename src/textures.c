@@ -5,13 +5,12 @@
 #include <string.h>
 
 const int MAX_TEXTURES = 20;
-const char *assets_path = "assets/";
 
 /* forward declarions */
 static Texture2D get_texture(TextureMgr_t *tm, const char *name);
 
 /* init the texture manager */
-TextureMgr_t *tm_init()
+TextureMgr_t *tm_init(const char *assets_path)
 {
     TextureMgr_t *tm = (TextureMgr_t *)malloc(sizeof(TextureMgr_t));
     if (tm == NULL) {
@@ -26,6 +25,14 @@ TextureMgr_t *tm_init()
         exit(EXIT_FAILURE);
     }
 
+    tm->assets_path = (char *)malloc(sizeof(char) * strlen(assets_path) + 1);
+
+    if (tm->assets_path == NULL) {
+        perror("malloc() tm->assets_path");
+        exit(EXIT_FAILURE);
+    }
+
+    strcpy(tm->assets_path, assets_path);
     tm->textures_count = 0;
 
     return tm;
@@ -37,11 +44,11 @@ void tm_add(TextureMgr_t *tm, const char *name)
     /* create the path */
     size_t name_len, assets_path_len;
     name_len = strlen(name);
-    assets_path_len = strlen(assets_path);
+    assets_path_len = strlen(tm->assets_path);
 
     char *path;
     path = (char *)malloc(sizeof(char) * name_len * assets_path_len + 1);
-    strcpy(path, assets_path);
+    strcpy(path, tm->assets_path);
     strcat(path, name);
 
     /* check if we have space for a new texture */
@@ -70,6 +77,7 @@ void tm_destroy(TextureMgr_t *tm)
     }
 
     free(tm->textures);
+    free(tm->assets_path);
     free(tm);
 }
 

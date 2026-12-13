@@ -27,7 +27,7 @@ Game_t *game_init(uint width, uint height, uint seed)
     SetTargetFPS(GAME_FPS);
 
     /* texture manger */
-    game->tm = tm_init();
+    game->tm = tm_init("assets/");
     tm_add(game->tm, "sun.qoi");
 
     /* create island */
